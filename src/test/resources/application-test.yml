@@ -1,0 +1,27 @@
+spring:
+  datasource:
+    # H2 in PostgreSQL-compatibility mode keeps tests fast and hermetic.
+    # Testcontainers would be a closer-to-prod alternative (see README).
+    url: jdbc:h2:mem:conservazione;MODE=PostgreSQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+
+security:
+  jwt:
+    secret: dGVzdC1zZWNyZXQta2V5LWZvci1jb25zZXJ2YXppb25lLWludGVncmF0aW9uLXRlc3Rz
+    expiration-ms: 3600000
+  user:
+    username: admin
+    password: admin123
+
+logging:
+  level:
+    com.example.conservazione: INFO

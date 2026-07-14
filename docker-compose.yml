@@ -1,0 +1,37 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: conservazione-db
+    environment:
+      POSTGRES_DB: conservazione
+      POSTGRES_USER: conservazione
+      POSTGRES_PASSWORD: conservazione
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U conservazione -d conservazione"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build: .
+    container_name: conservazione-app
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/conservazione
+      DB_USERNAME: conservazione
+      DB_PASSWORD: conservazione
+      JPA_DDL_AUTO: update
+      JWT_SECRET: c29tZS12ZXJ5LWxvbmctc2VjcmV0LWtleS1mb3ItY29uc2VydmF6aW9uZS1kZW1v
+      API_USER: admin
+      API_PASSWORD: admin123
+    ports:
+      - "8080:8080"
+
+volumes:
+  pgdata:
